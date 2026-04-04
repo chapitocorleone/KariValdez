@@ -84,40 +84,6 @@
         }
         .cupon span { display: block; font-size: 0.7em; margin-top: 5px; color: #fff; text-transform: uppercase; }
 
-        /* --- ARCADE SNAKE --- */
-        #game-container {
-            margin-top: 40px;
-            text-align: center;
-            background: #151515;
-            padding: 15px;
-            border-radius: 20px;
-            border: 2px solid #39FF14;
-        }
-        canvas {
-            background: #000;
-            display: block;
-            margin: 0 auto;
-            border: 1px solid #333;
-        }
-        .controls {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 15px;
-            width: 200px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .btn-game {
-            background: #333;
-            color: white;
-            border: none;
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 1.2em;
-            touch-action: manipulation;
-        }
-
         /* --- INFO BOXES --- */
         .info-box {
             text-align: center;
@@ -172,21 +138,11 @@
         </a>
     </div>
 
-    <div id="game-container">
-        <h3 style="color: #39FF14; margin-top: 0; font-size: 1.1em;">Snake Kari Edition 🐍</h3>
-        <canvas id="snakeGame" width="280" height="280"></canvas>
-        <div class="controls">
-            <div></div><button class="btn-game" onclick="changeDir('up')">▲</button><div></div>
-            <button class="btn-game" onclick="changeDir('left')">◀</button>
-            <button class="btn-game" onclick="changeDir('down')">▼</button>
-            <button class="btn-game" onclick="changeDir('right')">▶</button>
-        </div>
-    </div>
-
     <div class="info-box">
         <h3 style="font-size: 1em;">El cielo el 17 de Junio de 1977</h3>
         <iframe src="https://virtualsky.lco.global/embed/index.html?longitude=-100.31&latitude=25.68&projection=stereo&date=1977-06-17T22:00:00Z&language=es&showposition=false&showdate=false&graduations=false&constellations=true&constellationlabels=true&gridlines_gal=false&live=false" 
                 width="260" height="260" frameborder="0" scrolling="no" style="border-radius: 50%; pointer-events: none;"></iframe>
+        <p style="margin-top: 15px; font-style: italic; color: #ffb6c1; font-size: 0.85em;">"Ese día el cielo celebró tu llegada, hermana."</p>
     </div>
 
     <div class="info-box" style="margin-bottom: 50px; border: 1px dashed #ffb6c1;">
@@ -200,12 +156,12 @@
         function iniciarTodo() {
             if (!musicaActiva) {
                 const audio = document.getElementById("musicaFondo");
-                audio.play().catch(e => console.log("Carga de audio pendiente"));
+                audio.play().catch(e => console.log("Audio play failed"));
                 musicaActiva = true;
             }
         }
 
-        // CARRUSEL LÓGICA
+        // CARRUSEL
         let slideIndex = 1;
         showSlides(slideIndex);
         setInterval(() => { plusSlides(1); }, 4500);
@@ -221,45 +177,6 @@
             if(dots[slideIndex-1]) dots[slideIndex-1].className += " active";
         }
 
-        // SNAKE LENTA (250ms)
-        const canvas = document.getElementById("snakeGame");
-        const ctx = canvas.getContext("2d");
-        let box = 20;
-        let snake = [{x: 9 * box, y: 10 * box}];
-        let food = {x: Math.floor(Math.random()*14)*box, y: Math.floor(Math.random()*14)*box};
-        let d;
-        function changeDir(dir) {
-            if(dir == 'left' && d != 'RIGHT') d = 'LEFT';
-            if(dir == 'up' && d != 'DOWN') d = 'UP';
-            if(dir == 'right' && d != 'LEFT') d = 'RIGHT';
-            if(dir == 'down' && d != 'UP') d = 'DOWN';
-        }
-        function draw() {
-            ctx.fillStyle = "black";
-            ctx.fillRect(0,0,canvas.width, canvas.height);
-            for(let i=0; i<snake.length; i++) {
-                ctx.fillStyle = (i==0) ? "#39FF14" : "white";
-                ctx.fillRect(snake[i].x, snake[i].y, box, box);
-            }
-            ctx.fillStyle = "red";
-            ctx.fillRect(food.x, food.y, box, box);
-            let snakeX = snake[0].x;
-            let snakeY = snake[0].y;
-            if(d == "LEFT") snakeX -= box;
-            if(d == "UP") snakeY -= box;
-            if(d == "RIGHT") snakeX += box;
-            if(d == "DOWN") snakeY += box;
-            if(snakeX == food.x && snakeY == food.y) {
-                food = {x: Math.floor(Math.random()*14)*box, y: Math.floor(Math.random()*14)*box};
-            } else { snake.pop(); }
-            let newHead = {x: snakeX, y: snakeY};
-            if(snakeX < 0 || snakeY < 0 || snakeX >= canvas.width || snakeY >= canvas.height) {
-                snake = [{x: 9 * box, y: 10 * box}]; d = null;
-            }
-            snake.unshift(newHead);
-        }
-        setInterval(draw, 250);
-
         // CONTADOR
         function actualizarContador() {
             const dif = new Date() - new Date('1977-06-17T00:00:00');
@@ -270,6 +187,7 @@
             document.getElementById('contador').innerHTML = d.toLocaleString() + "d " + h + "h " + m + "m " + s + "s";
         }
         setInterval(actualizarContador, 1000);
+        actualizarContador();
 
         // PÉTALOS
         function crearPetalo() {
