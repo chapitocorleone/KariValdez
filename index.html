@@ -1,180 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestros Momentos</title>
+    <title>Para mi hermana Kari ❤️</title>
 
     <style>
-        /* --- DISEÑO DEL CARRUSEL --- */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1a1a1a; /* Fondo oscuro elegante */
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #0b0b0b; 
             color: white;
             display: flex;
             flex-direction: column;
             align-items: center;
             margin: 0;
             padding: 20px;
+            overflow-x: hidden;
         }
 
         .carousel-container {
             max-width: 100%;
-            width: 350px; /* Tamaño ideal para celular */
+            width: 330px; 
             position: relative;
             margin: 20px auto;
             overflow: hidden;
             border-radius: 25px;
-            box-shadow: 0px 15px 35px rgba(0,0,0,0.5);
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.7);
             border: 2px solid #333;
+            z-index: 10;
         }
-
-        .carousel-slide {
-            display: none; 
-        }
-
+        .carousel-slide { display: none; }
         .carousel-slide img {
             width: 100%;
-            height: 450px; 
+            height: 400px; 
             object-fit: cover; 
             display: block;
         }
-
-        /* Botones laterales */
         .prev, .next {
             cursor: pointer;
             position: absolute;
             top: 50%;
-            width: auto;
-            padding: 15px;
+            padding: 12px;
             margin-top: -22px;
             color: white;
-            font-weight: bold;
-            font-size: 20px;
-            transition: 0.3s;
-            user-select: none;
-            background-color: rgba(0,0,0,0.3);
+            background-color: rgba(0,0,0,0.4);
             border-radius: 50%;
             text-decoration: none;
+            z-index: 15;
+            font-weight: bold;
         }
-
         .next { right: 10px; }
         .prev { left: 10px; }
 
-        .prev:hover, .next:hover {
-            background-color: rgba(255,255,255,0.2);
-        }
-
-        /* Animación suave */
-        .fade {
-            animation: fadeAnim 1.2s;
-        }
-
-        @keyframes fadeAnim {
-            from { opacity: 0.4; } 
-            to { opacity: 1; }
-        }
-
-        /* Puntos indicadores */
-        .dots-wrapper {
-            text-align: center;
-            margin-top: 10px;
-        }
-
+        .dots-wrapper { text-align: center; margin-bottom: 20px; }
         .dot {
-            cursor: pointer;
-            height: 10px;
-            width: 10px;
-            margin: 0 5px;
-            background-color: #555;
-            border-radius: 50%;
-            display: inline-block;
-            transition: 0.5s;
+            height: 8px; width: 8px; margin: 0 4px;
+            background-color: #444; border-radius: 50%;
+            display: inline-block; transition: 0.5s;
+        }
+        .active { background-color: #fff; transform: scale(1.3); }
+
+        .star-box {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 30px;
+            width: 330px;
+            border: 1px solid #222;
+            z-index: 5;
         }
 
-        .active, .dot:hover {
-            background-color: #fff;
-            transform: scale(1.2);
+        @keyframes caidaSuave {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
-<body>
+<body onclick="iniciarTodo()">
 
-    <h2 style="margin-bottom: 5px;">Galería Especial</h2>
-    <p style="color: #888; font-size: 0.9em;">Desliza para ver más</p>
+    <h2 style="margin-top: 20px; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Para mi hermana Kari ❤️</h2>
+    <p style="color: #ffb6c1; font-size: 0.9em; margin-bottom: 10px;">Toca cualquier parte para la sorpresa</p>
+
+    <audio id="musicaFondo" loop>
+        <source src="audio/musica1.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="carousel-container">
-        
-        <div class="carousel-slide fade">
-            <img src="img/foto1.jpg">
-        </div>
-
-        <div class="carousel-slide fade">
-            <img src="img/foto2.jpg">
-        </div>
-
-        <div class="carousel-slide fade">
-            <img src="img/foto3.jpg">
-        </div>
-
+        <div class="carousel-slide"><img src="img/foto1.jpg"></div>
+        <div class="carousel-slide"><img src="img/foto2.jpg"></div>
+        <div class="carousel-slide"><img src="img/foto3.jpg"></div>
         <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
         <a class="next" onclick="plusSlides(1)">&#10095;</a>
     </div>
 
     <div class="dots-wrapper">
-        <span class="dot" onclick="currentSlide(1)"></span>
-        <span class="dot" onclick="currentSlide(2)"></span>
-        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="star-box">
+        <h3 style="font-size: 1em; margin-bottom: 5px;">El cielo el día que naciste</h3>
+        <p style="color: #888; font-size: 0.8em; margin-bottom: 15px;">17 de Junio de 1977</p>
+        <iframe 
+            src="https://virtualsky.lco.global/embed/index.html?longitude=-100.31&latitude=25.68&projection=stereo&date=1977-06-17T22:00:00Z&language=es&showposition=false&showdate=false&graduations=false&constellations=true&constellationlabels=true&gridlines_gal=false&live=false" 
+            width="280" height="280" frameborder="0" scrolling="no" 
+            style="border-radius: 50%; border: 1px solid #444; pointer-events: none;">
+        </iframe>
+        <p style="margin-top: 15px; font-style: italic; color: #ffb6c1; font-size: 0.85em;">"Ese día el cielo celebró tu llegada, hermana."</p>
     </div>
 
     <script>
+        let musicaActiva = false;
+        function iniciarTodo() {
+            if (!musicaActiva) {
+                const audio = document.getElementById("musicaFondo");
+                audio.play().catch(e => console.log("Audio play failed"));
+                musicaActiva = true;
+            }
+        }
+
         let slideIndex = 1;
-        let timer;
-
         showSlides(slideIndex);
-        startTimer();
+        setInterval(() => { plusSlides(1); }, 4500);
 
-        function plusSlides(n) {
-            showSlides(slideIndex += n);
-            resetTimer();
-        }
-
-        function currentSlide(n) {
-            showSlides(slideIndex = n);
-            resetTimer();
-        }
-
+        function plusSlides(n) { showSlides(slideIndex += n); }
         function showSlides(n) {
             let i;
             let slides = document.getElementsByClassName("carousel-slide");
             let dots = document.getElementsByClassName("dot");
-            
             if (n > slides.length) {slideIndex = 1}    
             if (n < 1) {slideIndex = slides.length}
-            
-            for (i = 0; i < slides.length; i++) {
-                slides[i].style.display = "none";  
-            }
-            for (i = 0; i < dots.length; i++) {
-                dots[i].className = dots[i].className.replace(" active", "");
-            }
-            
+            for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+            for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
             slides[slideIndex-1].style.display = "block";  
             dots[slideIndex-1].className += " active";
         }
 
-        function startTimer() {
-            timer = setInterval(() => {
-                plusSlides(1);
-            }, 4000); // Cambia cada 4 segundos
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.innerHTML = '🌸'; 
+            petalo.style.position = 'fixed';
+            petalo.style.top = '-5vh';
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.fontSize = Math.random() * 20 + 10 + 'px';
+            petalo.style.zIndex = '1';
+            petalo.style.pointerEvents = 'none';
+            const duracion = Math.random() * 3 + 5;
+            petalo.style.animation = `caidaSuave ${duracion}s linear forwards`;
+            document.body.appendChild(petalo);
+            setTimeout(() => { petalo.remove(); }, duracion * 1000);
         }
-
-        function resetTimer() {
-            clearInterval(timer);
-            startTimer();
-        }
+        setInterval(crearPetalo, 500);
     </script>
-
 </body>
 </html>
