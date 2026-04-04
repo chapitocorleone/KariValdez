@@ -16,8 +16,10 @@
             margin: 0;
             padding: 20px;
             overflow-x: hidden;
+            padding-bottom: 80px;
         }
 
+        /* --- CARRUSEL --- */
         .carousel-container {
             max-width: 100%;
             width: 330px; 
@@ -60,15 +62,39 @@
         }
         .active { background-color: #fff; transform: scale(1.3); }
 
-        .star-box {
+        /* --- CUPONES --- */
+        .cupon-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+            width: 330px;
+        }
+        .cupon {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+            color: #4b002e;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+            border: 2px dashed #4b002e;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        .cupon:active { transform: scale(0.95); }
+        .cupon span { display: block; font-size: 0.7em; margin-top: 5px; color: #fff; text-transform: uppercase; }
+
+        /* --- CONTADOR Y MAPA --- */
+        .info-box {
             text-align: center;
             margin-top: 30px;
             padding: 20px;
             background: rgba(255,255,255,0.03);
             border-radius: 30px;
-            width: 330px;
+            width: 300px;
             border: 1px solid #222;
-            z-index: 5;
         }
 
         @keyframes caidaSuave {
@@ -100,15 +126,36 @@
         <span class="dot"></span>
     </div>
 
-    <div class="star-box">
+    <h3 style="margin-top: 30px; color: #ffb6c1;">Vales de Regalo 🎁</h3>
+    <div class="cupon-container">
+        <a href="https://wa.me/528126387022?text=¡Hola!%20Quiero%20canjear%20mi%20cupón%20de%20Tacos%20del%20Ramiron%20🌮" class="cupon">
+            🌮 Tacos del Ramiron
+            <span>Toca para canjear vía WhatsApp</span>
+        </a>
+        <a href="https://wa.me/528126387022?text=¡Hola!%20Quiero%20canjear%20mi%20cupón%20de%20Sushi%20🍱" class="cupon">
+            🍱 Noche de Sushi
+            <span>Toca para canjear vía WhatsApp</span>
+        </a>
+        <a href="https://wa.me/528126387022?text=¡Hola!%20Quiero%20canjear%20mi%20cupón%20de%20Birria%20🥣" class="cupon">
+            🥣 Almuerzo de Birria
+            <span>Toca para canjear vía WhatsApp</span>
+        </a>
+    </div>
+
+    <div class="info-box" style="margin-top: 40px;">
         <h3 style="font-size: 1em; margin-bottom: 5px;">El cielo el día que naciste</h3>
         <p style="color: #888; font-size: 0.8em; margin-bottom: 15px;">17 de Junio de 1977</p>
         <iframe 
             src="https://virtualsky.lco.global/embed/index.html?longitude=-100.31&latitude=25.68&projection=stereo&date=1977-06-17T22:00:00Z&language=es&showposition=false&showdate=false&graduations=false&constellations=true&constellationlabels=true&gridlines_gal=false&live=false" 
-            width="280" height="280" frameborder="0" scrolling="no" 
+            width="260" height="260" frameborder="0" scrolling="no" 
             style="border-radius: 50%; border: 1px solid #444; pointer-events: none;">
         </iframe>
         <p style="margin-top: 15px; font-style: italic; color: #ffb6c1; font-size: 0.85em;">"Ese día el cielo celebró tu llegada, hermana."</p>
+    </div>
+
+    <div class="info-box" style="margin-top: 20px; margin-bottom: 50px; border: 1px dashed #ffb6c1;">
+        <h4 style="margin-bottom: 10px; color: #ffb6c1; font-size: 0.9em;">Tiempo compartiendo el mundo:</h4>
+        <div id="contador" style="font-family: monospace; font-size: 1.1em; color: white;"></div>
     </div>
 
     <script>
@@ -116,7 +163,7 @@
         function iniciarTodo() {
             if (!musicaActiva) {
                 const audio = document.getElementById("musicaFondo");
-                audio.play().catch(e => console.log("Audio play failed"));
+                audio.play();
                 musicaActiva = true;
             }
         }
@@ -153,6 +200,19 @@
             setTimeout(() => { petalo.remove(); }, duracion * 1000);
         }
         setInterval(crearPetalo, 500);
+
+        function actualizarContador() {
+            const fechaNacimiento = new Date('1977-06-17T00:00:00');
+            const ahora = new Date();
+            const diferencia = ahora - fechaNacimiento;
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+            document.getElementById('contador').innerHTML = dias.toLocaleString() + "d " + horas + "h " + minutos + "m " + segundos + "s";
+        }
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
     </script>
 </body>
 </html>
