@@ -83,10 +83,42 @@
             transition: transform 0.2s;
             position: relative;
         }
-        .cupon:active { transform: scale(0.95); }
         .cupon span { display: block; font-size: 0.7em; margin-top: 5px; color: #fff; text-transform: uppercase; }
 
-        /* --- CONTADOR Y MAPA --- */
+        /* --- ARCADE SNAKE --- */
+        #game-container {
+            margin-top: 40px;
+            text-align: center;
+            background: #151515;
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid #ff69b4;
+        }
+        canvas {
+            background: #000;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #333;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-game {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+        }
+
+        /* --- INFO BOXES --- */
         .info-box {
             text-align: center;
             margin-top: 30px;
@@ -105,8 +137,7 @@
 </head>
 <body onclick="iniciarTodo()">
 
-    <h2 style="margin-top: 20px; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Para mi hermana Kari ❤️</h2>
-    <p style="color: #ffb6c1; font-size: 0.9em; margin-bottom: 10px;">Toca cualquier parte para la sorpresa</p>
+    <h2 style="margin-top: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Para mi hermana Kari ❤️</h2>
 
     <audio id="musicaFondo" loop>
         <source src="audio/musica1.mp3" type="audio/mpeg">
@@ -119,111 +150,141 @@
         <div class="carousel-slide"><img src="img/foto4.jpg"></div>
         <div class="carousel-slide"><img src="img/foto5.jpg"></div>
         <div class="carousel-slide"><img src="img/foto6.jpg"></div>
-        
         <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
         <a class="next" onclick="plusSlides(1)">&#10095;</a>
     </div>
 
     <div class="dots-wrapper">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
     </div>
 
-    <h3 style="margin-top: 30px; color: #ffb6c1;">Vales de Regalo 🎁</h3>
     <div class="cupon-container">
         <a href="https://wa.me/528126387022?text=¡Hola!%20Quiero%20canjear%20mi%20cupón%20de%20Tacos%20del%20Ramiron%20🌮" class="cupon">
-            🌮 Tacos del Ramiron
-            <span>Toca para canjear vía WhatsApp</span>
+            🌮 Tacos del Ramiron <span>Canjear vía WhatsApp</span>
         </a>
         <a href="https://wa.me/528126387022?text=¡Hola!%20Quiero%20canjear%20mi%20cupón%20de%20Sushi%20🍱" class="cupon">
-            🍱 Noche de Sushi
-            <span>Toca para canjear vía WhatsApp</span>
+            🍱 Noche de Sushi <span>Canjear vía WhatsApp</span>
         </a>
         <a href="https://wa.me/528126387022?text=¡Hola!%20Quiero%20canjear%20mi%20cupón%20de%20Birria%20🥣" class="cupon">
-            🥣 Almuerzo de Birria
-            <span>Toca para canjear vía WhatsApp</span>
+            🥣 Almuerzo de Birria <span>Canjear vía WhatsApp</span>
         </a>
     </div>
 
-    <div class="info-box" style="margin-top: 40px;">
-        <h3 style="font-size: 1em; margin-bottom: 5px;">El cielo el día que naciste</h3>
-        <p style="color: #888; font-size: 0.8em; margin-bottom: 15px;">17 de Junio de 1977</p>
-        <iframe 
-            src="https://virtualsky.lco.global/embed/index.html?longitude=-100.31&latitude=25.68&projection=stereo&date=1977-06-17T22:00:00Z&language=es&showposition=false&showdate=false&graduations=false&constellations=true&constellationlabels=true&gridlines_gal=false&live=false" 
-            width="260" height="260" frameborder="0" scrolling="no" 
-            style="border-radius: 50%; border: 1px solid #444; pointer-events: none;">
-        </iframe>
-        <p style="margin-top: 15px; font-style: italic; color: #ffb6c1; font-size: 0.85em;">"Ese día el cielo celebró tu llegada, hermana."</p>
+    <div id="game-container">
+        <h3 style="color: #ff69b4; margin-top: 0;">Snake Kari Edition 🐍</h3>
+        <canvas id="snakeGame" width="280" height="280"></canvas>
+        <div class="controls">
+            <div></div><button class="btn-game" onclick="changeDir('up')">▲</button><div></div>
+            <button class="btn-game" onclick="changeDir('left')">◀</button>
+            <button class="btn-game" onclick="changeDir('down')">▼</button>
+            <button class="btn-game" onclick="changeDir('right')">▶</button>
+        </div>
     </div>
 
-    <div class="info-box" style="margin-top: 20px; margin-bottom: 50px; border: 1px dashed #ffb6c1;">
-        <h4 style="margin-bottom: 10px; color: #ffb6c1; font-size: 0.9em;">Tiempo compartiendo el mundo:</h4>
-        <div id="contador" style="font-family: monospace; font-size: 1.1em; color: white;"></div>
+    <div class="info-box">
+        <h3 style="font-size: 1em;">El cielo el 17 de Junio de 1977</h3>
+        <iframe src="https://virtualsky.lco.global/embed/index.html?longitude=-100.31&latitude=25.68&projection=stereo&date=1977-06-17T22:00:00Z&language=es&showposition=false&showdate=false&graduations=false&constellations=true&constellationlabels=true&gridlines_gal=false&live=false" 
+                width="260" height="260" frameborder="0" scrolling="no" style="border-radius: 50%; pointer-events: none;"></iframe>
+    </div>
+
+    <div class="info-box" style="margin-bottom: 50px; border: 1px dashed #ffb6c1;">
+        <h4 style="color: #ffb6c1; font-size: 0.9em;">Tiempo compartiendo el mundo:</h4>
+        <div id="contador" style="font-family: monospace; font-size: 1.1em;"></div>
     </div>
 
     <script>
-        // MÚSICA
+        // MÚSICA Y PÉTALOS
         let musicaActiva = false;
         function iniciarTodo() {
             if (!musicaActiva) {
-                const audio = document.getElementById("musicaFondo");
-                audio.play();
+                document.getElementById("musicaFondo").play();
                 musicaActiva = true;
             }
         }
 
-        // LÓGICA DEL CARRUSEL
+        // CARRUSEL
         let slideIndex = 1;
         showSlides(slideIndex);
         setInterval(() => { plusSlides(1); }, 4500);
-
         function plusSlides(n) { showSlides(slideIndex += n); }
         function showSlides(n) {
-            let i;
             let slides = document.getElementsByClassName("carousel-slide");
             let dots = document.getElementsByClassName("dot");
-            if (n > slides.length) {slideIndex = 1}    
-            if (n < 1) {slideIndex = slides.length}
-            for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
-            for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
-            slides[slideIndex-1].style.display = "block";  
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+            for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+            slides[slideIndex-1].style.display = "block";
             dots[slideIndex-1].className += " active";
         }
 
-        // PÉTALOS
-        function crearPetalo() {
-            const petalo = document.createElement('div');
-            petalo.innerHTML = '🌸'; 
-            petalo.style.position = 'fixed';
-            petalo.style.top = '-5vh';
-            petalo.style.left = Math.random() * 100 + 'vw';
-            petalo.style.fontSize = Math.random() * 20 + 10 + 'px';
-            petalo.style.zIndex = '1';
-            petalo.style.pointerEvents = 'none';
-            const duracion = Math.random() * 3 + 5;
-            petalo.style.animation = `caidaSuave ${duracion}s linear forwards`;
-            document.body.appendChild(petalo);
-            setTimeout(() => { petalo.remove(); }, duracion * 1000);
-        }
-        setInterval(crearPetalo, 500);
+        // SNAKE GAME LOGIC
+        const canvas = document.getElementById("snakeGame");
+        const ctx = canvas.getContext("2d");
+        let box = 20;
+        let snake = [{x: 9 * box, y: 10 * box}];
+        let food = {x: Math.floor(Math.random()*14)*box, y: Math.floor(Math.random()*14)*box};
+        let d;
 
-        // CONTADOR
+        function changeDir(dir) {
+            if(dir == 'left' && d != 'RIGHT') d = 'LEFT';
+            if(dir == 'up' && d != 'DOWN') d = 'UP';
+            if(dir == 'right' && d != 'LEFT') d = 'RIGHT';
+            if(dir == 'down' && d != 'UP') d = 'DOWN';
+        }
+
+        function draw() {
+            ctx.fillStyle = "black";
+            ctx.fillRect(0,0,canvas.width, canvas.height);
+            for(let i=0; i<snake.length; i++) {
+                ctx.fillStyle = (i==0) ? "#ff69b4" : "white";
+                ctx.fillRect(snake[i].x, snake[i].y, box, box);
+            }
+            ctx.fillStyle = "red";
+            ctx.fillRect(food.x, food.y, box, box);
+
+            let snakeX = snake[0].x;
+            let snakeY = snake[0].y;
+
+            if(d == "LEFT") snakeX -= box;
+            if(d == "UP") snakeY -= box;
+            if(d == "RIGHT") snakeX += box;
+            if(d == "DOWN") snakeY += box;
+
+            if(snakeX == food.x && snakeY == food.y) {
+                food = {x: Math.floor(Math.random()*14)*box, y: Math.floor(Math.random()*14)*box};
+            } else {
+                snake.pop();
+            }
+
+            let newHead = {x: snakeX, y: snakeY};
+            if(snakeX < 0 || snakeY < 0 || snakeX >= canvas.width || snakeY >= canvas.height) {
+                snake = [{x: 9 * box, y: 10 * box}]; d = null;
+            }
+            snake.unshift(newHead);
+        }
+        setInterval(draw, 150);
+
+        // CONTADOR Y PÉTALOS (Siguen igual)
         function actualizarContador() {
-            const fechaNacimiento = new Date('1977-06-17T00:00:00');
-            const ahora = new Date();
-            const diferencia = ahora - fechaNacimiento;
-            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
-            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
-            document.getElementById('contador').innerHTML = dias.toLocaleString() + "d " + horas + "h " + minutos + "m " + segundos + "s";
+            const dif = new Date() - new Date('1977-06-17T00:00:00');
+            const d = Math.floor(dif / 86400000);
+            const h = Math.floor((dif % 86400000) / 3600000);
+            const m = Math.floor((dif % 3600000) / 60000);
+            const s = Math.floor((dif % 60000) / 1000);
+            document.getElementById('contador').innerHTML = d.toLocaleString() + "d " + h + "h " + m + "m " + s + "s";
         }
         setInterval(actualizarContador, 1000);
-        actualizarContador();
+
+        function crearPetalo() {
+            const p = document.createElement('div');
+            p.innerHTML = '🌸'; p.style.position = 'fixed'; p.style.top = '-5vh';
+            p.style.left = Math.random() * 100 + 'vw'; p.style.fontSize = Math.random() * 20 + 10 + 'px';
+            p.style.animation = `caidaSuave ${Math.random()*3+5}s linear forwards`;
+            document.body.appendChild(p); setTimeout(() => p.remove(), 6000);
+        }
+        setInterval(crearPetalo, 500);
     </script>
 </body>
 </html>
