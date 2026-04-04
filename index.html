@@ -85,14 +85,14 @@
         }
         .cupon span { display: block; font-size: 0.7em; margin-top: 5px; color: #fff; text-transform: uppercase; }
 
-        /* --- ARCADE SNAKE --- */
+        /* --- ARCADE SNAKE (VIVORA) --- */
         #game-container {
             margin-top: 40px;
             text-align: center;
             background: #151515;
             padding: 15px;
             border-radius: 20px;
-            border: 2px solid #ff69b4;
+            border: 2px solid #39FF14; /* Verde neón */
         }
         canvas {
             background: #000;
@@ -116,6 +116,7 @@
             padding: 15px;
             border-radius: 10px;
             font-size: 1.2em;
+            touch-action: manipulation;
         }
 
         /* --- INFO BOXES --- */
@@ -172,7 +173,7 @@
     </div>
 
     <div id="game-container">
-        <h3 style="color: #ff69b4; margin-top: 0;">Snake Kari Edition 🐍</h3>
+        <h3 style="color: #39FF14; margin-top: 0;">Snake Kari Edition 🐍</h3>
         <canvas id="snakeGame" width="280" height="280"></canvas>
         <div class="controls">
             <div></div><button class="btn-game" onclick="changeDir('up')">▲</button><div></div>
@@ -180,6 +181,7 @@
             <button class="btn-game" onclick="changeDir('down')">▼</button>
             <button class="btn-game" onclick="changeDir('right')">▶</button>
         </div>
+        <p style="font-size: 0.7em; color: #555; margin-top: 10px;">¡Velocidad ajustada!</p>
     </div>
 
     <div class="info-box">
@@ -194,7 +196,6 @@
     </div>
 
     <script>
-        // MÚSICA Y PÉTALOS
         let musicaActiva = false;
         function iniciarTodo() {
             if (!musicaActiva) {
@@ -203,7 +204,6 @@
             }
         }
 
-        // CARRUSEL
         let slideIndex = 1;
         showSlides(slideIndex);
         setInterval(() => { plusSlides(1); }, 4500);
@@ -238,7 +238,7 @@
             ctx.fillStyle = "black";
             ctx.fillRect(0,0,canvas.width, canvas.height);
             for(let i=0; i<snake.length; i++) {
-                ctx.fillStyle = (i==0) ? "#ff69b4" : "white";
+                ctx.fillStyle = (i==0) ? "#39FF14" : "white";
                 ctx.fillRect(snake[i].x, snake[i].y, box, box);
             }
             ctx.fillStyle = "red";
@@ -264,27 +264,7 @@
             }
             snake.unshift(newHead);
         }
-        setInterval(draw, 150);
+        setInterval(draw, 250); // VELOCIDAD REDUCIDA PARA MEJOR CONTROL
 
-        // CONTADOR Y PÉTALOS (Siguen igual)
         function actualizarContador() {
-            const dif = new Date() - new Date('1977-06-17T00:00:00');
-            const d = Math.floor(dif / 86400000);
-            const h = Math.floor((dif % 86400000) / 3600000);
-            const m = Math.floor((dif % 3600000) / 60000);
-            const s = Math.floor((dif % 60000) / 1000);
-            document.getElementById('contador').innerHTML = d.toLocaleString() + "d " + h + "h " + m + "m " + s + "s";
-        }
-        setInterval(actualizarContador, 1000);
-
-        function crearPetalo() {
-            const p = document.createElement('div');
-            p.innerHTML = '🌸'; p.style.position = 'fixed'; p.style.top = '-5vh';
-            p.style.left = Math.random() * 100 + 'vw'; p.style.fontSize = Math.random() * 20 + 10 + 'px';
-            p.style.animation = `caidaSuave ${Math.random()*3+5}s linear forwards`;
-            document.body.appendChild(p); setTimeout(() => p.remove(), 6000);
-        }
-        setInterval(crearPetalo, 500);
-    </script>
-</body>
-</html>
+            const dif = new Date() - new Date('1977-06-
