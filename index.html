@@ -81,18 +81,17 @@
             box-shadow: 0 5px 15px rgba(255,105,180,0.3);
             border: 2px dashed #4b002e;
             transition: transform 0.2s;
-            position: relative;
         }
         .cupon span { display: block; font-size: 0.7em; margin-top: 5px; color: #fff; text-transform: uppercase; }
 
-        /* --- ARCADE SNAKE (VIVORA) --- */
+        /* --- ARCADE SNAKE --- */
         #game-container {
             margin-top: 40px;
             text-align: center;
             background: #151515;
             padding: 15px;
             border-radius: 20px;
-            border: 2px solid #39FF14; /* Verde neón */
+            border: 2px solid #39FF14;
         }
         canvas {
             background: #000;
@@ -139,6 +138,7 @@
 <body onclick="iniciarTodo()">
 
     <h2 style="margin-top: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Para mi hermana Kari ❤️</h2>
+    <p style="color: #ffb6c1; font-size: 0.8em; margin-bottom: 10px;">Toca la pantalla para activar la música</p>
 
     <audio id="musicaFondo" loop>
         <source src="audio/musica1.mp3" type="audio/mpeg">
@@ -173,7 +173,7 @@
     </div>
 
     <div id="game-container">
-        <h3 style="color: #39FF14; margin-top: 0;">Snake Kari Edition 🐍</h3>
+        <h3 style="color: #39FF14; margin-top: 0; font-size: 1.1em;">Snake Kari Edition 🐍</h3>
         <canvas id="snakeGame" width="280" height="280"></canvas>
         <div class="controls">
             <div></div><button class="btn-game" onclick="changeDir('up')">▲</button><div></div>
@@ -181,7 +181,6 @@
             <button class="btn-game" onclick="changeDir('down')">▼</button>
             <button class="btn-game" onclick="changeDir('right')">▶</button>
         </div>
-        <p style="font-size: 0.7em; color: #555; margin-top: 10px;">¡Velocidad ajustada!</p>
     </div>
 
     <div class="info-box">
@@ -196,14 +195,17 @@
     </div>
 
     <script>
+        // MÚSICA
         let musicaActiva = false;
         function iniciarTodo() {
             if (!musicaActiva) {
-                document.getElementById("musicaFondo").play();
+                const audio = document.getElementById("musicaFondo");
+                audio.play().catch(e => console.log("Carga de audio pendiente"));
                 musicaActiva = true;
             }
         }
 
+        // CARRUSEL LÓGICA
         let slideIndex = 1;
         showSlides(slideIndex);
         setInterval(() => { plusSlides(1); }, 4500);
@@ -215,25 +217,23 @@
             if (n < 1) slideIndex = slides.length;
             for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
             for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
-            slides[slideIndex-1].style.display = "block";
-            dots[slideIndex-1].className += " active";
+            if(slides[slideIndex-1]) slides[slideIndex-1].style.display = "block";
+            if(dots[slideIndex-1]) dots[slideIndex-1].className += " active";
         }
 
-        // SNAKE GAME LOGIC
+        // SNAKE LENTA (250ms)
         const canvas = document.getElementById("snakeGame");
         const ctx = canvas.getContext("2d");
         let box = 20;
         let snake = [{x: 9 * box, y: 10 * box}];
         let food = {x: Math.floor(Math.random()*14)*box, y: Math.floor(Math.random()*14)*box};
         let d;
-
         function changeDir(dir) {
             if(dir == 'left' && d != 'RIGHT') d = 'LEFT';
             if(dir == 'up' && d != 'DOWN') d = 'UP';
             if(dir == 'right' && d != 'LEFT') d = 'RIGHT';
             if(dir == 'down' && d != 'UP') d = 'DOWN';
         }
-
         function draw() {
             ctx.fillStyle = "black";
             ctx.fillRect(0,0,canvas.width, canvas.height);
@@ -243,28 +243,44 @@
             }
             ctx.fillStyle = "red";
             ctx.fillRect(food.x, food.y, box, box);
-
             let snakeX = snake[0].x;
             let snakeY = snake[0].y;
-
             if(d == "LEFT") snakeX -= box;
             if(d == "UP") snakeY -= box;
             if(d == "RIGHT") snakeX += box;
             if(d == "DOWN") snakeY += box;
-
             if(snakeX == food.x && snakeY == food.y) {
                 food = {x: Math.floor(Math.random()*14)*box, y: Math.floor(Math.random()*14)*box};
-            } else {
-                snake.pop();
-            }
-
+            } else { snake.pop(); }
             let newHead = {x: snakeX, y: snakeY};
             if(snakeX < 0 || snakeY < 0 || snakeX >= canvas.width || snakeY >= canvas.height) {
                 snake = [{x: 9 * box, y: 10 * box}]; d = null;
             }
             snake.unshift(newHead);
         }
-        setInterval(draw, 250); // VELOCIDAD REDUCIDA PARA MEJOR CONTROL
+        setInterval(draw, 250);
 
+        // CONTADOR
         function actualizarContador() {
-            const dif = new Date() - new Date('1977-06-
+            const dif = new Date() - new Date('1977-06-17T00:00:00');
+            const d = Math.floor(dif / 86400000);
+            const h = Math.floor((dif % 86400000) / 3600000);
+            const m = Math.floor((dif % 3600000) / 60000);
+            const s = Math.floor((dif % 60000) / 1000);
+            document.getElementById('contador').innerHTML = d.toLocaleString() + "d " + h + "h " + m + "m " + s + "s";
+        }
+        setInterval(actualizarContador, 1000);
+
+        // PÉTALOS
+        function crearPetalo() {
+            const p = document.createElement('div');
+            p.innerHTML = '🌸'; p.style.position = 'fixed'; p.style.top = '-5vh';
+            p.style.left = Math.random() * 100 + 'vw'; p.style.fontSize = Math.random() * 20 + 10 + 'px';
+            p.style.animation = `caidaSuave ${Math.random()*3+5}s linear forwards`;
+            p.style.zIndex = "1";
+            document.body.appendChild(p); setTimeout(() => p.remove(), 6000);
+        }
+        setInterval(crearPetalo, 500);
+    </script>
+</body>
+</html>
