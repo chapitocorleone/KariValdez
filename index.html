@@ -116,11 +116,18 @@
         <div class="carousel-slide"><img src="img/foto1.jpg"></div>
         <div class="carousel-slide"><img src="img/foto2.jpg"></div>
         <div class="carousel-slide"><img src="img/foto3.jpg"></div>
+        <div class="carousel-slide"><img src="img/foto4.jpg"></div>
+        <div class="carousel-slide"><img src="img/foto5.jpg"></div>
+        <div class="carousel-slide"><img src="img/foto6.jpg"></div>
+        
         <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
         <a class="next" onclick="plusSlides(1)">&#10095;</a>
     </div>
 
     <div class="dots-wrapper">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
@@ -159,6 +166,7 @@
     </div>
 
     <script>
+        // MÚSICA
         let musicaActiva = false;
         function iniciarTodo() {
             if (!musicaActiva) {
@@ -168,6 +176,7 @@
             }
         }
 
+        // LÓGICA DEL CARRUSEL
         let slideIndex = 1;
         showSlides(slideIndex);
         setInterval(() => { plusSlides(1); }, 4500);
@@ -185,6 +194,7 @@
             dots[slideIndex-1].className += " active";
         }
 
+        // PÉTALOS
         function crearPetalo() {
             const petalo = document.createElement('div');
             petalo.innerHTML = '🌸'; 
@@ -201,6 +211,7 @@
         }
         setInterval(crearPetalo, 500);
 
+        // CONTADOR
         function actualizarContador() {
             const fechaNacimiento = new Date('1977-06-17T00:00:00');
             const ahora = new Date();
